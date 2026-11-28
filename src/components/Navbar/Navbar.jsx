@@ -1,6 +1,6 @@
 import React from "react";
 import { Menu, ShoppingCart, LucideUser2 } from "lucide-react";
-import LogoImg from '/src/assets/Logo/ngopi-logo.svg'
+import LogoImg from '/src/assets/Logo/ngopi-logo.png'
 
 function Navbar() {
 
@@ -22,24 +22,24 @@ function Navbar() {
             {/* Naviagtion Menu Side  */}
             <nav className="hidden md:flex md:justify-between md:items-center">
                 <ul className="flex gap-x-3 list-none text-xl text-white/80 font-rubik font-medium">
-                    <li><a href="#" className="text-primary hover:text-white transition delay-100">Home</a></li>
-                    <li><a href="#" className="hover:text-primary transition delay-100">About Us</a></li>
-                    <li><a href="#" className="hover:text-primary transition delay-100">Our Menu</a></li>
-                    <li><a href="#" className="hover:text-primary transition delay-100">Contact Us</a></li>
+                    <li><a href="#" className="text-primary hover:text-white transition-colors duration-300">Home</a></li>
+                    <li><a href="#" className="hover:text-primary transition-colors duration-300">About Us</a></li>
+                    <li><a href="#" className="hover:text-primary transition-colors duration-300">Our Menu</a></li>
+                    <li><a href="#" className="hover:text-primary transition-colors duration-300">Contact Us</a></li>
                 </ul>
             </nav>
             {/* Icon Lucide Side  */}
             <div className="flex gap-x-1 md:gap-x-4">
-                <button className="bg-white/30 rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center cursor-pointer hover:bg-white/50 transition delay-100"><ShoppingCart className="text-white w-4 h-4 md:w-6 md:h-6" /></button>
-                <button className="bg-white/30 rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center cursor-pointer hover:bg-white/50 transition delay-100"><LucideUser2 className="text-white w-4 h-4 md:w-6 md:h-6" /></button>
+                <button className="bg-white/30 rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center cursor-pointer hover:bg-white/50 transition-colors duration-300"><ShoppingCart className="text-white w-4 h-4 md:w-6 md:h-6" /></button>
+                <button className="bg-white/30 rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center cursor-pointer hover:bg-white/50 transition-colors duration-300"><LucideUser2 className="text-white w-4 h-4 md:w-6 md:h-6" /></button>
             </div>
             {/* dropdown menu side and isOpen && */}
             {isOpen && <div className="absolute top-full left-0 md:hidden w-full h-40 bg-dark/90">
                 <ul className="flex flex-col justify-center items-center my-3 gap-y-2 list-none text-xl text-white/80 font-rubik font-medium">
-                    <li><a href="#" className="hover:text-primary transition delay-100">Home</a></li>
-                    <li><a href="#" className="hover:text-primary transition delay-100">About Us</a></li>
-                    <li><a href="#" className="hover:text-primary transition delay-100">Our Menu</a></li>
-                    <li><a href="#" className="hover:text-primary transition delay-100">Contact Us</a></li>
+                    <li><a href="#" className="hover:text-primary transition-colors duration-300">Home</a></li>
+                    <li><a href="#" className="hover:text-primary transition-colors duration-300">About Us</a></li>
+                    <li><a href="#" className="hover:text-primary transition-colors duration-300">Our Menu</a></li>
+                    <li><a href="#" className="hover:text-primary transition-colors duration-300">Contact Us</a></li>
                 </ul>
             </div>}
         </section>

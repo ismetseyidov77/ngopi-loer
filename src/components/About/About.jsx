@@ -13,7 +13,7 @@ function About() {
                 Our coffee bar uses only Ethiopian coffee. All commercially produced coffee originates from Ethiopia. We love Ethiopia for providing the world with coffee to grow, and we continue to love the flavor of that country’s coffee. The fruity acidity of this single origin coffee is balanced by its sweet honey notes, creating soft, light notes with a light character.
             </p>
             {/* learn more button side  */}
-            <button className="bg-primary px-7 py-3 my-2 rounded-lg text-white cursor-pointer font-rubik text-base font-light text-sm/5 hover:bg-primary/70 transition-colors duration-200 lg:col-start-1 lg:justify-self-start">Learn More</button>
+            <button className="bg-primary px-7 py-3 my-2 rounded-lg text-white cursor-pointer font-rubik text-base font-light text-sm/5 hover:bg-primary/70 transition-colors duration-300 lg:col-start-1 lg:justify-self-start">Learn More</button>
         </section>
     )
 }
