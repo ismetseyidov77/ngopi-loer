@@ -6,7 +6,7 @@ function Hero() {
     return (
         <>
             {/* Title Text Side  */}
-            <div className="grow flex justify-center items-start pt-12">
+            <div id="home" className="grow flex justify-center items-start pt-12">
                 <h1 className="text-center font-main text-white text-5xl max-w-2xs lg:text-7xl lg:max-w-3xl">Relax & Enjoy
                     Your Coffee</h1>
             </div>

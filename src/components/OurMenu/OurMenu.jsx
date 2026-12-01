@@ -13,7 +13,7 @@ const menuData = [
 
 function OurMenu() {
     return (
-        <section className="w-full min-h-435 bg-cream py-3 flex flex-col lg:min-h-165 lg:py-10">
+        <section id="menu" className="w-full min-h-435 bg-cream py-3 flex flex-col lg:min-h-165 lg:py-10">
             <h2 className="text-center text-3xl/12.5 text-dark-secondary font-main lg:text-5xl">Our Menu</h2>
             <div className="flex justify-end items-center px-5 py-2">
                 <button className="bg-primary px-2 py-3 text-white text-sm/5 font-rubik font-light rounded-lg cursor-pointer hover:bg-primary/70 transition-colors duration-300 lg:text-xl lg:px-5 py-3">See All Product</button>

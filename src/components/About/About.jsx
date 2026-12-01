@@ -3,7 +3,7 @@ import aboutLogoImg from "../../assets/About/logo-about.webp"
 
 function About() {
     return (
-        <section className="w-full min-h-176 bg-cream text-center flex justify-center items-center flex-col py-5 px-4 lg:grid lg:grid-cols-2 lg:content-center lg:px-20 lg:gap-6">
+        <section id="about" className="w-full min-h-176 bg-cream text-center flex justify-center items-center flex-col py-5 px-4 lg:grid lg:grid-cols-2 lg:content-center lg:px-20 lg:gap-6">
             {/* about us title text side  */}
             <h2 className="text-3xl/12.5 text-dark-secondary font-main lg:text-5xl lg:col-start-1 lg:text-left">About Us</h2>
             {/* about us logo side  */}

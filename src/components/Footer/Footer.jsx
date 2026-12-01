@@ -11,7 +11,7 @@ import tiktokIcon from "../../assets/Footer/tiktok-icon.svg";
 function Footer() {
     return (
         // Footer side 
-        <footer className="w-full h-auto bg-brown px-5 py-12 flex flex-col gap-y-4 lg:grid lg:grid-cols-3 lg:gap-x-10 lg:py-16 lg:px-12">
+        <footer id="contact" className="w-full h-auto bg-brown px-5 py-12 flex flex-col gap-y-4 lg:grid lg:grid-cols-3 lg:gap-x-10 lg:py-16 lg:px-12">
             <div className="w-full flex flex-col gap-y-5">
                 <img src={ngopiLogoImg} className="w-43 h-auto" alt="ngopi logo" />
                 <p className="text-base text-cream font-rubik font-light xl:text-xl">There are people who can’t start their day without having a freshly brewed cup of coffee and we understand them.</p>
