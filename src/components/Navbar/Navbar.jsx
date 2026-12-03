@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { Menu, ShoppingCart, User } from "lucide-react";
+import { Menu, ShoppingCart, User, Trash2 } from "lucide-react";
 import LogoImg from '../../assets/Logo/ngopi-logo.png'
 
-function Navbar() {
+function Navbar({ cartItems, cartCount, onRemoveFromCart }) {
 
     // isOpen state for dropdown 
     const [isOpen, setIsOpen] = useState(false)
+
+    // isCartOpen state for order 
+    const [isCartOpen, setIsCartOpen] = useState(false)
 
     // toggle menu onClick for button side 
     const toggleMenu = () => setIsOpen((prev) => !prev)
@@ -29,9 +32,39 @@ function Navbar() {
                 </ul>
             </nav>
             {/* Icon Lucide Side  */}
-            <div className="flex gap-x-1 md:gap-x-4">
-                <button className="bg-white/30 rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center cursor-pointer hover:bg-white/50 transition-colors duration-300"><ShoppingCart className="text-white w-4 h-4 md:w-6 md:h-6" /></button>
+            <div className="relative flex gap-x-1 md:gap-x-4">
+                <button onClick={() => setIsCartOpen((prev) => !prev)} className="bg-white/30 rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center cursor-pointer hover:bg-white/50 transition-colors duration-300 relative"><ShoppingCart className="text-white w-4 h-4 md:w-6 md:h-6" />{
+                    cartCount > 0 && (
+                        <span className="absolute -top-1 -right-1 bg-primary text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">{cartCount}</span>
+                    )
+                }</button>
                 <button className="bg-white/30 rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center cursor-pointer hover:bg-white/50 transition-colors duration-300"><User className="text-white w-4 h-4 md:w-6 md:h-6" /></button>
+                {isCartOpen && (
+                    <div className="absolute right-0 top-full mt-3 w-72 sm:w-80 bg-white rounded-2xl shadow-xl p-4 z-50 text-dark-secondary font-rubik">
+                        {cartItems.length === 0 ? (
+                            <p className="text-center text-sm text-gray-500 py-2">Your cart is empty</p>
+                        ) : (
+                            <div className="flex flex-col gap-y-3">
+                                {cartItems.map((item) => (
+                                    <div key={item.id} className="flex items-center justify-between gap-x-3 border-b border-gray-100 pb-2">
+                                        <img src={item.img} alt={item.title} className="w-12 h-12 rounded-lg object-cover" />
+                                        <div className="flex-1">
+                                            <h4 className="text-sm font-semibold">{item.title}</h4>
+                                            <span className="text-xs text-gray-500">{item.price}</span>
+                                        </div>
+                                        <span className="text-sm font-bold text-primary">x{item.quantity}</span>
+                                        {/* button delete product side  */}
+                                        <button onClick={() => onRemoveFromCart(item.id)} className="text-red-500 hover:text-red-700 cursor-pointer transition-colors"><Trash2 className="w-4 h-4"/></button>
+                                    </div>
+                                ))}
+                                <button className="w-full mt-1 bg-primary text-white text-sm font-medium py-2.5 rounded-xl cursor-pointer hover:bg-primary/90 transition-colors duration-300">
+                                    Order Now
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                )}
+
             </div>
             {/* dropdown menu side and isOpen && */}
             {isOpen && <div className="absolute top-full left-0 md:hidden w-full py-5 bg-dark/90">

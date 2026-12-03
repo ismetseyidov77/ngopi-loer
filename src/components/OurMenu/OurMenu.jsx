@@ -11,7 +11,7 @@ const menuData = [
     { id: 3, img: latteCoffeeImg, title: "Latte Coffee", rating: "5.9", desc: "Lorem ipsum dolor sit amet consectetur. Fermentum dolor nibh lectus aenean eu sit ut. Eget tortor nullam eros pretium tincidunt ipsum at.", price: "$ 15.5" }
 ]
 
-function OurMenu() {
+function OurMenu({onAddToCart}) {
     return (
         <section id="menu" className="w-full min-h-435 bg-cream py-3 flex flex-col lg:min-h-165 lg:py-10">
             <h2 className="text-center text-3xl/12.5 text-dark-secondary font-main lg:text-5xl">Our Menu</h2>
@@ -32,7 +32,7 @@ function OurMenu() {
                         <p className="text-sm/5 text-dark-secondary font-light max-w-xs xl:text-xl xl:max-w-sm">{item.desc}</p>
                         <div className="w-full flex justify-between items-center">
                             <span className="font-rubik font-bold text-3xl lg:text-4xl">{item.price}</span>
-                            <button className="font-rubik text-primary border border-primary rounded-xl flex justify-center items-center text-sm cursor-pointer px-3.5 py-2 gap-x-2 hover:bg-primary transition-colors duration-300 hover:text-white"><ShoppingCart className="w-4 h-4"/>Add to Cart</button>
+                            <button onClick={() => onAddToCart(item)} className="font-rubik text-primary border border-primary rounded-xl flex justify-center items-center text-sm cursor-pointer px-3.5 py-2 gap-x-2 hover:bg-primary transition-colors duration-300 hover:text-white"><ShoppingCart className="w-4 h-4"/>Add to Cart</button>
                         </div>
                     </article>
                 ))}

@@ -11,27 +11,35 @@ function App() {
 
   // add to cart side state
 
-  const { cartItems, setCartItems } = useState([])
+  const [cartItems, setCartItems] = useState([])
 
   // add to cart function 
-  
+
   const addToCart = (product) => setCartItems((prevItems) => {
     const existingItem = prevItems.find(item => item.id === product.id)
 
     if (existingItem) {
-      return prevItems.map(item => item.id === product.id ? { ...item, quantity: quantity + 1 } : item)
+      return prevItems.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item)
     }
 
     return [...prevItems, { ...product, quantity: 1 }]
   })
 
+  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
+
+
+  // remove product click side 
+
+  const removeFromCart = (id) => {
+    setCartItems((prevItems) => prevItems.filter((item) => item.id !== id));
+  };
 
   return (
     <>
-      <Header />
+      <Header cartItems={cartItems} cartCount={cartCount} onRemoveFromCart={removeFromCart} />
       <About />
       <Features />
-      <OurMenu />
+      <OurMenu onAddToCart={addToCart} />
       <Footer />
     </>
   )
