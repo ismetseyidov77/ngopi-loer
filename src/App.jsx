@@ -13,6 +13,10 @@ function App() {
 
   const [cartItems, setCartItems] = useState([])
 
+  // logg in check state
+  
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+
   // add to cart function 
 
   const addToCart = (product) => setCartItems((prevItems) => {
@@ -36,7 +40,7 @@ function App() {
 
   return (
     <>
-      <Header cartItems={cartItems} cartCount={cartCount} onRemoveFromCart={removeFromCart} />
+      <Header cartItems={cartItems} cartCount={cartCount} onRemoveFromCart={removeFromCart} isLoggedIn={isLoggedIn} />
       <About />
       <Features />
       <OurMenu onAddToCart={addToCart} />

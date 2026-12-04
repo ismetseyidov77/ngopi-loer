@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Menu, ShoppingCart, User, Trash2 } from "lucide-react";
+import { FaGoogle, FaFacebookF, FaApple } from "react-icons/fa";
 import LogoImg from '../../assets/Logo/ngopi-logo.png'
 
-function Navbar({ cartItems, cartCount, onRemoveFromCart }) {
+function Navbar({ cartItems, cartCount, onRemoveFromCart, isLoggedIn }) {
 
     // isOpen state for dropdown 
     const [isOpen, setIsOpen] = useState(false)
@@ -12,6 +13,15 @@ function Navbar({ cartItems, cartCount, onRemoveFromCart }) {
 
     // toggle menu onClick for button side 
     const toggleMenu = () => setIsOpen((prev) => !prev)
+
+    // login warning state 
+
+    const [orderError, setOrderError] = useState(false)
+
+
+    // user dropdown state 
+
+    const [isUserOpen, setIsUserOpen] = useState(false);
 
     return (
         <header className="relative flex justify-between items-center px-3 py-6 md:px-4 md:py-7">
@@ -38,7 +48,36 @@ function Navbar({ cartItems, cartCount, onRemoveFromCart }) {
                         <span className="absolute -top-1 -right-1 bg-primary text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">{cartCount}</span>
                     )
                 }</button>
-                <button className="bg-white/30 rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center cursor-pointer hover:bg-white/50 transition-colors duration-300"><User className="text-white w-4 h-4 md:w-6 md:h-6" /></button>
+                <button onClick={() => setIsUserOpen((prev) => !prev)} className="bg-white/30 rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center cursor-pointer hover:bg-white/50 transition-colors duration-300"><User className="text-white w-4 h-4 md:w-6 md:h-6" /></button>
+                {/* User Side Dropdown  */}
+                {
+                    isUserOpen && (
+                        <div className="absolute right-0 top-full mt-3 w-72 sm:w-80 bg-white rounded-2xl shadow-xl p-5 z-50 text-dark-secondary font-rubik">
+                            <form className="flex flex-col gap-y-3" onSubmit={(e) => e.preventDefault()}>
+                                <input className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-primary" type="email" placeholder="Email" />
+                                <input className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-primary" type="password" placeholder="Password" />
+                                <span className="text-gray-500 text-sm text-center">Or sign in with social accounts</span>
+                                <div className="flex justify-center gap-x-3 mt-1">
+                                    <button type="button" className="w-9 h-9 rounded border border-gray-200 flex items-center justify-center text-gray-600 hover:border-primary hover:text-primary cursor-pointer tansition-colors duration-300">
+                                        <FaGoogle />
+                                    </button>
+                                    <button type="button" className="w-9 h-9 rounded border border-gray-200 flex items-center justify-center text-gray-600 hover:border-primary hover:text-primary cursor-pointer tansition-colors duration-300">
+                                        <FaFacebookF />
+                                    </button>
+                                    <button type="button" className="w-9 h-9 rounded border border-gray-200 flex items-center justify-center text-gray-600 hover:border-primary hover:text-primary cursor-pointer tansition-colors duration-300">
+                                        <FaApple />
+                                    </button>
+                                </div>
+                                <div className="w-full flex flex-col">
+                                    <button type="button" className="bg-primary px-7 py-3 my-2 rounded-lg text-white cursor-pointer font-rubik text-base font-bold text-sm/5 hover:bg-primary/70 transition-colors duration-300 lg:col-start-1 lg:justify-self-start">Log In</button>
+                                    <button type="button" className="bg-primary px-7 py-3 my-2 rounded-lg text-white cursor-pointer font-rubik text-base font-bold text-sm/5 hover:bg-primary/70 transition-colors duration-300 lg:col-start-1 lg:justify-self-start">Sign Up</button>
+                                </div>
+                            </form>
+                        </div>
+                    )
+                }
+
+                {/* order cart open Dropdown */}
                 {isCartOpen && (
                     <div className="absolute right-0 top-full mt-3 w-72 sm:w-80 bg-white rounded-2xl shadow-xl p-4 z-50 text-dark-secondary font-rubik">
                         {cartItems.length === 0 ? (
@@ -54,10 +93,17 @@ function Navbar({ cartItems, cartCount, onRemoveFromCart }) {
                                         </div>
                                         <span className="text-sm font-bold text-primary">x{item.quantity}</span>
                                         {/* button delete product side  */}
-                                        <button onClick={() => onRemoveFromCart(item.id)} className="text-red-500 hover:text-red-700 cursor-pointer transition-colors"><Trash2 className="w-4 h-4"/></button>
+                                        <button onClick={() => onRemoveFromCart(item.id)} className="text-red-500 hover:text-red-700 cursor-pointer transition-colors"><Trash2 className="w-4 h-4" /></button>
                                     </div>
                                 ))}
-                                <button className="w-full mt-1 bg-primary text-white text-sm font-medium py-2.5 rounded-xl cursor-pointer hover:bg-primary/90 transition-colors duration-300">
+                                {orderError && <p className="text-red-500 text-xs text-center font-medium">Please log in to compolete your order</p>}
+                                <button className="w-full mt-1 bg-primary text-white text-sm font-medium py-2.5 rounded-xl cursor-pointer hover:bg-primary/90 transition-colors duration-300"
+                                    onClick={() => {
+                                        if (!isLoggedIn) {
+                                            setOrderError(true);
+                                        }
+                                    }}
+                                >
                                     Order Now
                                 </button>
                             </div>
